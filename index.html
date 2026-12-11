@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Outfit:wght@500;600;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-C382GLRR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-uLQa2K_L.css">
+    <script type="module" crossorigin src="/assets/index-xbl2Vt8Z.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Dkgiqt9N.css">
   </head>
   <body>
     <canvas id="game-canvas"></canvas>
@@ -27,6 +27,12 @@
     <!-- ============ SELECT SCREEN UI ============ -->
     <div id="select-ui" class="hidden">
       <div class="ribbon"><span>CHOOSE YOUR HERO &amp; PET!</span></div>
+      <div class="select-top-actions">
+        <button id="select-shop-btn" type="button" class="shop-open-btn">
+          <span>⚒ WEAPON SHOP</span>
+          <strong class="coin-pill"><i class="gcoin"></i><em id="select-coins">0</em></strong>
+        </button>
+      </div>
       <div id="select-labels"></div>
       <div class="island-bar" id="island-bar" aria-label="Select Island">
         <span class="island-bar-label">SELECT ISLAND:</span>
@@ -90,6 +96,10 @@
             <div class="pet-stamina"><div id="pet-stamina-bar"></div></div>
           </div>
         </div>
+        <div id="coin-badge" class="coin-badge" aria-label="Gold Coins">
+          <i class="gcoin lg"></i>
+          <span id="hud-coins" class="coin-val">0</span>
+        </div>
       </div>
 
       <div id="boss-bar" class="boss-bar hidden">
@@ -125,6 +135,7 @@
         </div>
       </div>
 
+      <button id="anvil-prompt" type="button" class="anvil-prompt hidden">⚒ OPEN WEAPON SHOP (F)</button>
       <div id="pc-hint" class="pc-hint">WASD move · Click / J attack · Space / K dodge · E / L super</div>
 
       <div id="banner" class="banner"><div class="banner-main"></div><div class="banner-sub"></div></div>
@@ -154,6 +165,20 @@
         <div class="panel-title">PAUSED</div>
         <button id="resume-btn" class="big-btn">RESUME</button>
         <button id="quit-btn" class="big-btn alt">CHOOSE NEW HEROES</button>
+      </div>
+    </div>
+
+    <!-- ============ WEAPON SHOP MODAL ============ -->
+    <div id="shop-modal" class="overlay center dim hidden">
+      <div class="shop-box">
+        <div class="shop-header">
+          <div class="shop-title">⚒ WEAPON SHOP</div>
+          <div class="shop-balance"><i class="gcoin lg"></i><span id="shop-coins">0</span></div>
+          <button id="shop-close" type="button" class="shop-close" aria-label="Close shop">✕</button>
+        </div>
+        <div id="shop-tabs" class="shop-tabs"></div>
+        <div id="shop-grid" class="shop-grid"></div>
+        <div id="shop-treat" class="shop-treat"></div>
       </div>
     </div>
 
