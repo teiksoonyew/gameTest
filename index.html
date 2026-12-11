@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#7cc8ff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Voxel Dungeon Arcade — Mossy Ruins</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Outfit:wght@500;600;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-iTfPn_kb.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DD5H6QPM.css">
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ============ LOADING ============ -->
+    <div id="loading" class="overlay center">
+      <div class="loading-box">
+        <div class="logo-text">VOXEL DUNGEON <span>ARCADE</span></div>
+        <div class="loading-bar"><div></div></div>
+        <div class="loading-tip">Building blocks...</div>
+      </div>
+    </div>
+
+    <!-- ============ SELECT SCREEN UI ============ -->
+    <div id="select-ui" class="hidden">
+      <div class="ribbon"><span>CHOOSE YOUR HERO &amp; PET!</span></div>
+      <div id="select-labels"></div>
+      <div class="select-panel">
+        <div class="pick-card" id="hero-card">
+          <button class="arrow" data-row="hero" data-dir="-1" aria-label="Previous hero">◀</button>
+          <img class="pick-portrait" alt="" />
+          <div class="pick-info">
+            <div class="pick-kind">HERO</div>
+            <div class="pick-name"></div>
+            <div class="pick-desc"></div>
+            <div class="pick-super"></div>
+          </div>
+          <button class="arrow" data-row="hero" data-dir="1" aria-label="Next hero">▶</button>
+        </div>
+        <button id="start-btn" class="big-btn">START ADVENTURE</button>
+        <div class="pick-card" id="pet-card">
+          <button class="arrow" data-row="pet" data-dir="-1" aria-label="Previous pet">◀</button>
+          <img class="pick-portrait" alt="" />
+          <div class="pick-info">
+            <div class="pick-kind">PET</div>
+            <div class="pick-name"></div>
+            <div class="pick-desc"></div>
+            <div class="pick-super"></div>
+          </div>
+          <button class="arrow" data-row="pet" data-dir="1" aria-label="Next pet">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ IN-GAME HUD ============ -->
+    <div id="hud" class="hidden">
+      <div class="hud-tl">
+        <div class="hero-chip">
+          <img id="hud-portrait" alt="" />
+          <div>
+            <div id="hud-hearts" class="hearts"></div>
+            <div id="hud-name" class="hud-name">P1</div>
+          </div>
+        </div>
+        <div class="super-wrap">
+          <div id="super-ring" class="super-ring"><div class="super-star">★</div></div>
+          <div class="super-text">
+            <div class="label">SUPER POWER</div>
+            <div id="super-pct" class="pct">0%</div>
+            <div id="super-hint" class="super-hint"></div>
+          </div>
+        </div>
+        <div class="pet-chip">
+          <img id="pet-portrait" alt="" />
+          <div class="pet-info">
+            <div id="pet-name" class="pet-name">Pet</div>
+            <div id="pet-status" class="pet-status">Ready!</div>
+            <div class="pet-stamina"><div id="pet-stamina-bar"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="boss-bar" class="boss-bar hidden">
+        <div class="boss-title">MINI-BOSS: CAPTAIN CLANK JR.</div>
+        <div class="boss-track"><div id="boss-fill"></div><div class="boss-segs"></div></div>
+      </div>
+
+      <div class="hud-tr">
+        <div class="island-name">ISLAND 1 · MOSSY RUINS</div>
+        <div id="wave-text" class="wave-text">WAVE 0/3</div>
+        <div id="enemy-text" class="enemy-text">GET READY!</div>
+        <div class="tr-buttons">
+          <button id="mute-btn" class="mini-btn" aria-label="Toggle sound">🔊</button>
+          <button id="pause-btn" class="mini-btn" aria-label="Pause">⏸</button>
+        </div>
+      </div>
+
+      <div id="minimap-wrap" class="minimap-wrap">
+        <div class="minimap-title">ISLAND MAP</div>
+        <canvas id="minimap" width="128" height="220"></canvas>
+        <div class="minimap-legend">
+          <span><i class="dot-you"></i>You</span>
+          <span><i class="dot-enemy"></i>Foe</span>
+          <span><i class="dot-boss"></i>Boss</span>
+        </div>
+      </div>
+
+      <div id="pc-hint" class="pc-hint">WASD move · Click / J attack · Space / K dodge · E / L super</div>
+
+      <div id="banner" class="banner"><div class="banner-main"></div><div class="banner-sub"></div></div>
+    </div>
+
+    <!-- ============ TOUCH CONTROLS ============ -->
+    <div id="touch" class="hidden">
+      <div id="touch-left" class="touch-zone"></div>
+      <div id="joy-base" class="joy-base"><div id="joy-knob" class="joy-knob"></div></div>
+      <div class="touch-buttons">
+        <button id="btn-super" class="tbtn tbtn-super"><span class="ico">★</span><span class="lbl">SUPER</span></button>
+        <button id="btn-dodge" class="tbtn tbtn-dodge"><span class="ico">»</span><span class="lbl">DODGE</span></button>
+        <button id="btn-attack" class="tbtn tbtn-attack"><span class="ico">⚔</span><span class="lbl">SWING</span></button>
+      </div>
+    </div>
+
+    <!-- ============ OOPS / PAUSE / VICTORY ============ -->
+    <div id="oops" class="overlay center hidden">
+      <div class="oops-box">
+        <div class="oops-title">OOPS!</div>
+        <div class="oops-sub">Bounce back! Respawning at the entrance...</div>
+      </div>
+    </div>
+
+    <div id="pause" class="overlay center dim hidden">
+      <div class="panel">
+        <div class="panel-title">PAUSED</div>
+        <button id="resume-btn" class="big-btn">RESUME</button>
+        <button id="quit-btn" class="big-btn alt">CHOOSE NEW HEROES</button>
+      </div>
+    </div>
+
+    <div id="victory" class="overlay center dim hidden">
+      <div id="confetti-layer"></div>
+      <div class="victory-box">
+        <div class="victory-chest">🏆</div>
+        <div class="victory-title">LEVEL 1 CLEARED!</div>
+        <div class="victory-big">VICTORY!</div>
+        <div id="victory-stats" class="victory-stats"></div>
+        <div class="victory-buttons">
+          <button id="again-btn" class="big-btn">PLAY AGAIN</button>
+          <button id="new-btn" class="big-btn alt">CHOOSE NEW HEROES</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
