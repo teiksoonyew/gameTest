@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Outfit:wght@500;600;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-xbl2Vt8Z.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dkgiqt9N.css">
+    <script type="module" crossorigin src="/assets/index-GO_nm_MO.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-8vjGq89u.css">
   </head>
   <body>
     <canvas id="game-canvas"></canvas>
@@ -29,7 +29,7 @@
       <div class="ribbon"><span>CHOOSE YOUR HERO &amp; PET!</span></div>
       <div class="select-top-actions">
         <button id="select-shop-btn" type="button" class="shop-open-btn">
-          <span>⚒ WEAPON SHOP</span>
+          <span>⚒ GEAR &amp; ARMOR SHOP</span>
           <strong class="coin-pill"><i class="gcoin"></i><em id="select-coins">0</em></strong>
         </button>
       </div>
@@ -168,17 +168,30 @@
       </div>
     </div>
 
-    <!-- ============ WEAPON SHOP MODAL ============ -->
+    <!-- ============ WEAPON & ARMOR SHOP MODAL ============ -->
     <div id="shop-modal" class="overlay center dim hidden">
       <div class="shop-box">
         <div class="shop-header">
-          <div class="shop-title">⚒ WEAPON SHOP</div>
+          <div class="shop-title">⚒ GEAR &amp; ARMOR SHOP</div>
           <div class="shop-balance"><i class="gcoin lg"></i><span id="shop-coins">0</span></div>
           <button id="shop-close" type="button" class="shop-close" aria-label="Close shop">✕</button>
         </div>
-        <div id="shop-tabs" class="shop-tabs"></div>
-        <div id="shop-grid" class="shop-grid"></div>
-        <div id="shop-treat" class="shop-treat"></div>
+        <div class="shop-mode-tabs">
+          <button type="button" class="shop-mode-btn active" data-mode="weapons">⚒ WEAPONS</button>
+          <button type="button" class="shop-mode-btn" data-mode="armors">🛡️ ARMOR SUITS</button>
+        </div>
+        <div id="shop-weapons-pane">
+          <div id="shop-tabs" class="shop-tabs"></div>
+          <div id="shop-grid" class="shop-grid"></div>
+          <div id="shop-treat" class="shop-treat"></div>
+        </div>
+        <div id="shop-armors-pane" class="hidden">
+          <div class="armor-banner">UPGRADE YOUR SUIT! Wear any suit on any of the 6 heroes!</div>
+          <div id="armor-grid" class="armor-grid"></div>
+          <div class="armor-footer">
+            <button id="armor-none-btn" type="button" class="armor-none-btn">Remove Armor (Classic Look)</button>
+          </div>
+        </div>
       </div>
     </div>
 
