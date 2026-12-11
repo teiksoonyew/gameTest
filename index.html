@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Outfit:wght@500;600;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-iTfPn_kb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DD5H6QPM.css">
+    <script type="module" crossorigin src="/assets/index-C382GLRR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-uLQa2K_L.css">
   </head>
   <body>
     <canvas id="game-canvas"></canvas>
@@ -28,6 +28,15 @@
     <div id="select-ui" class="hidden">
       <div class="ribbon"><span>CHOOSE YOUR HERO &amp; PET!</span></div>
       <div id="select-labels"></div>
+      <div class="island-bar" id="island-bar" aria-label="Select Island">
+        <span class="island-bar-label">SELECT ISLAND:</span>
+        <button type="button" class="island-pill active" data-island="1">1 · Mossy Ruins</button>
+        <button type="button" class="island-pill" data-island="2">2 · Sunken Crypt</button>
+        <button type="button" class="island-pill locked" data-island="3" title="Coming soon!">3 🔒</button>
+        <button type="button" class="island-pill locked" data-island="4" title="Coming soon!">4 🔒</button>
+        <button type="button" class="island-pill locked" data-island="5" title="Coming soon!">5 🔒</button>
+        <button type="button" class="island-pill locked" data-island="6" title="Coming soon!">6 🔒</button>
+      </div>
       <div class="select-panel">
         <div class="pick-card" id="hero-card">
           <button class="arrow" data-row="hero" data-dir="-1" aria-label="Previous hero">◀</button>
@@ -93,6 +102,14 @@
         <div id="wave-text" class="wave-text">WAVE 0/3</div>
         <div id="enemy-text" class="enemy-text">GET READY!</div>
         <div class="tr-buttons">
+          <div class="quick-bar" aria-label="Quick switch island or wave">
+            <button id="q-i1" class="q-btn" title="Jump to Island 1 (Key 1)">I1</button>
+            <button id="q-i2" class="q-btn" title="Jump to Island 2: Sunken Crypt (Key 2)">I2</button>
+            <span class="q-sep"></span>
+            <button id="q-w1" class="q-btn wave" title="Jump to Wave 1 / Mini-Boss">W1</button>
+            <button id="q-w2" class="q-btn wave" title="Jump to Wave 2 / Middle Boss">W2</button>
+            <button id="q-w3" class="q-btn wave" title="Jump to Wave 3 / Big Boss">W3</button>
+          </div>
           <button id="mute-btn" class="mini-btn" aria-label="Toggle sound">🔊</button>
           <button id="pause-btn" class="mini-btn" aria-label="Pause">⏸</button>
         </div>
@@ -148,6 +165,7 @@
         <div class="victory-big">VICTORY!</div>
         <div id="victory-stats" class="victory-stats"></div>
         <div class="victory-buttons">
+          <button id="next-island-btn" class="big-btn cyan hidden">NEXT: SUNKEN CRYPT →</button>
           <button id="again-btn" class="big-btn">PLAY AGAIN</button>
           <button id="new-btn" class="big-btn alt">CHOOSE NEW HEROES</button>
         </div>
