@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Outfit:wght@500;600;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-CpOKov9-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CvjdY9xq.css">
+    <script type="module" crossorigin src="/assets/index-BUf87EBu.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DLdwN0Dq.css">
   </head>
   <body>
     <canvas id="game-canvas"></canvas>
@@ -107,6 +107,8 @@
         <div class="boss-track"><div id="boss-fill"></div><div class="boss-segs"></div></div>
       </div>
 
+      <div id="buff-pills" class="buff-pills"></div>
+
       <div class="hud-tr">
         <div class="island-name">ISLAND 1 · MOSSY RUINS</div>
         <div id="wave-text" class="wave-text">WAVE 0/3</div>
@@ -194,6 +196,22 @@
           <div class="armor-footer">
             <button id="armor-none-btn" type="button" class="armor-none-btn">Remove Armor (Classic Look)</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MID-WAY LUCKY SPIN WHEEL MODAL ============ -->
+    <div id="spin-modal" class="overlay center dim hidden">
+      <div class="spin-box">
+        <div class="spin-ribbon"><span>MID-WAY LUCKY SPIN WHEEL!</span></div>
+        <div class="spin-stage">
+          <div id="spin-pointer" class="spin-pointer" aria-hidden="true">▼</div>
+          <canvas id="spin-canvas" width="460" height="460"></canvas>
+        </div>
+        <button id="spin-btn" type="button" class="big-btn spin-btn">🎰 SPIN! <small>(SPACE / ENTER)</small></button>
+        <div id="spin-result" class="spin-result hidden">
+          <div class="spin-res-title"></div>
+          <div class="spin-res-sub"></div>
         </div>
       </div>
     </div>
